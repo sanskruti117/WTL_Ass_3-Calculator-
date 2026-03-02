@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Basic reset and body styling */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Calculator card styling */
+        .calculator {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 300px;
+        }
+
+        /* Title styling */
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Input field styling */
+        input[type="number"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #007BFF;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-size: 16px;
+        }
+
+        input[type="number"]:focus {
+            border-color: #0056b3;
+        }
+
+        /* Button styling */
+        .button {
+            background: linear-gradient(90deg, #007BFF, #0056b3);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 15px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        .button:hover {
+            background: linear-gradient(90deg, #0056b3, #007BFF);
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        /* Button grid layout */
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        /* Result display area */
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e7f3fe;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Simple Calculator</h2>
+    <input type="number" id="firstNumber" placeholder="Enter first number" />
+    <input type="number" id="secondNumber" placeholder="Enter second number" />
+    <div class="button-container">
+        <button class="button" onclick="calculate('add')">Add</button>
+        <button class="button" onclick="calculate('subtract')">Subtract</button>
+        <button class="button" onclick="calculate('multiply')">Multiply</button>
+        <button class="button" onclick="calculate('divide')">Divide</button>
+        <button class="button" onclick="calculate('square')">Square</button>
+        <button class="button" onclick="clearInputs()">Clear</button>
+    </div>
+    <div class="result" id="resultDisplay"></div>
+</div>
+
+<script>
+    // Function to perform calculations
+    function calculate(operation) {
+        const firstNumber = parseFloat(document.getElementById('firstNumber').value);
+        const secondNumber = parseFloat(document.getElementById('secondNumber').value);
+        let result;
+
+        if (isNaN(firstNumber) || isNaN(secondNumber)) {
+            alert("Please enter valid numbers.");
+            return;
+        }
+
+        switch (operation) {
+            case 'add':
+                result = firstNumber + secondNumber;
+                break;
+            case 'subtract':
+                result = firstNumber - secondNumber;
+                break;
+            case 'multiply':
+                result = firstNumber * secondNumber;
+                break;
+            case 'divide':
+                if (secondNumber === 0) {
+                    alert("Division by zero is not allowed.");
+                    return;
+                }
+                result = firstNumber / secondNumber;
+                break;
+            case 'square':
+                result = firstNumber * firstNumber;
+                break;
+            default:
+                result = "Unknown operation";
+        }
+        document.getElementById('resultDisplay').textContent = "Result: " + result;
+    }
+
+    // Function to clear inputs and result display
+    function clearInputs() {
+        document.getElementById('firstNumber').value = '';
+        document.getElementById('secondNumber').value = '';
+        document.getElementById('resultDisplay').textContent = '';
+    }
+</script>
+
+</body>
+</html>
